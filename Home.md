@@ -81,7 +81,7 @@ for x in qwen.call("请你帮我写封情书"):
 下面的代码中使用了`log`函数，在执行代码的环境中才可以看到：输出实际上是一个字或一个词蹦出来的流式输出。
 
 ```python
-from illufly.agent import ChatQwen
+from illufly.chat import ChatQwen
 from illufly.io import log
 
  # 要使用这个通义千问，需要先安装 `dashscope` 包
@@ -106,7 +106,7 @@ log(qwen, "你能帮我写一首关于兔子做梦的四句儿歌?")
 请看连续对话的例子：
 
 ```python
-from illufly.agent import ChatQwen
+from illufly.chat import ChatQwen
 from illufly.io import log
 
 # 简单的系统提示语可以在智能体定义时声明，帮助确定角色、任务等
@@ -147,49 +147,21 @@ log(qwen, "换成两条小鱼")
   'content': '两条小鱼，游啊游，  \n水中穿梭，乐悠悠。  \n摇摇尾巴，吐泡泡，  \n大海深处是故乡。'}]
 ```
 
-### 3.3 生成工具回调提示
+### 3.3 实现工具回调
 
 要让`illufly`智能体支持工具回调，只需要提供`tools`参数。
 
-`illufly` 当前版本保留了少部份 `langchain` 定义工具的方法。<br>
-这部份可以参考`langchain`官网文档：[https://python.langchain.com/v0.2/docs/how_to/custom_tools/]。
-
 以下示例是定义工具和使用工具的过程：
 ```python
-from illufly.tools import tool, convert_to_openai_tool
+from illufly.types import ToolAgent
 from illufly.agent import ChatQwen
 from illufly.io import log
-import json
 
-@tool
 def get_current_weather(location: str=None):
     """获取城市的天气情况"""
     return f"{location}今天是晴天。 "
 
-log(ChatQwen(), "今天广州天气如何啊", tools=[convert_to_openai_tool(get_current_weather)])
-```
-
-生成结果：
-
-```md
-'{"0": {"index": 0, "id": "call_6d87845fd30b41208b9c83", "type": "function", "function": {"name": "get_current_weather", "arguments": "{\\"location\\": \\"广州\\"}"}}}'
-```
-
-请注意：这里并没有真正执行工具，只是生成了工具提示。想要执行，还需要你提供`toolkits`参数。
-
-### 3.4 生成工具提示的同时，执行工具
-
-还是那个`illufly` 智能体对象，但提供`toolkits`参数之后，就变成`Tools-Calling`风格的智能体，也可以叫做`OpenAI风格智能体`。这种智能体是由大模型在服务端推理时决定是否调用工具，比较适合对话场景。
-
-在未来的版本中，`illufly` 还将支持`ReAct`、`Plan`等其他推理模式。
-
-```python
-qwen = ChatQwen(
-    tools=[convert_to_openai_tool(get_current_weather)],
-    toolkits=[get_current_weather]
-)
-
-log(qwen, "今天广州可以晒被子吗？")
+log(ChatQwen(), "今天广州可以晒被子吗", tools=[ToolAgent(get_current_weather)])
 ```
 
 生成结果：
@@ -230,7 +202,8 @@ log(qwen, "今天广州可以晒被子吗？", verbose=True)
 `Pipe`对象会把多个智能体对象组织起来，分工协作，共同完成任务，使用方法也与普通智能体类似。
 
 ```python
-from illufly.agent import ChatQwen, Pipe
+from illufly.chat import ChatQwen
+from illufly.team import Pipe
 from illufly.io import log
 
 pipe = Pipe(
@@ -270,9 +243,10 @@ log(pipe, "你能帮我写一首关于兔子做梦的？四句即可。")
 `illufly` 中还有很多内置的的提示语模板还有很多，并支持对提示语模板的查看、克隆、自定义等管理功能。这些模板机制可以让作者按照自己的意愿精细控制写作过程。
 
 ```python
-from illufly.agent import ChatQwen, Pipe, FromOutline, Template
+from illufly.types import Template
+from illufly.chat import ChatQwen
+from illufly.team import Pipe, FromOutline
 from illufly.io import log, alog
-from illufly.hub import Template
 
 writer = Pipe(
     ChatQwen(memory=[Template("OUTLINE"), "请开始扩写提纲"]),
