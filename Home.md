@@ -2,7 +2,7 @@
 
 [![PyPI version](https://img.shields.io/pypi/v/illufly.svg)](https://pypi.org/project/illufly/)
 
-`illufly` 是 `illution butterfly` 的缩写，中文为“幻蝶”。
+`illufly` 是 `illution butterfly` 的缩写，中文为"幻蝶"。
 
 **illufly** 的目标是快速构建多智能体的对话和写作场景。
 
@@ -30,11 +30,11 @@ pip install illufly
 poetry add illufly
 ```
 
-## 2.2 推荐使用 `dotenv` 管理环境变量
+### 2.2 推荐使用 `dotenv` 管理环境变量
 
 将`APIKEY`和项目配置保存到`.env`文件，再加载到进程的环境变量中，这是很好的实践策略。
 
-创建和配置`.env`文件，你需要在你项目的根目录下创建一个名为`.env`的文件（注意，文件名以点开始）。<br>
+创建和配置`.env`文件，你需要在项目的根目录下创建一个名为`.env`的文件（注意，文件名以点开始）。<br>
 在这个文件中，你可以定义你的环境变量，例如：
 
 ```
@@ -64,6 +64,13 @@ load_dotenv(find_dotenv(), override=True)
 
 ## 3 使用示例
 
+假设你已经声明好了一个智能体对象，例如：
+
+```python
+from illufly.chat import ChatQwen
+qwen = ChatQwen()
+```
+
 `illufly`中的所有智能体都使用流输出，并支持异步和SSE调用。<br>
 因为流输出就是迭代器，想要打印结果就要写类似下面的代码：
 
@@ -73,6 +80,19 @@ for x in qwen.call("请你帮我写封情书"):
 ```
 
 这类代码太常见，因此 `illufly` 中提供了`log`语法糖函数来替代。
+
+类似这样：
+```python
+log(qwen, "请你帮我写封情书")
+```
+
+但在实际使用时，你也可以用 Runnable 实例的 `__call__` 方法来隐藏 `log` 方法的调用。
+
+```python
+qwen("请你帮我写封情书")
+```
+
+更多细节，请参考[《开发指南 / 流式输出》](https://github.com/arcstep/illufly/wiki/%E6%B5%81%E5%BC%8F%E8%BE%93%E5%87%BA)。
 
 ### 3.1 创建对话应用
 
