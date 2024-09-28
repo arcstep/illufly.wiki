@@ -1,20 +1,3 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
-<html>
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<title></title>
-<style type="text/css">
-.ansi2html-content { display: inline; white-space: pre-wrap; word-wrap: break-word; }
-.body_foreground { color: #AAAAAA; }
-.body_background { background-color: #000000; }
-.inv_foreground { color: #000000; }
-.inv_background { background-color: #AAAAAA; }
-.ansi32 { color: #00aa00; }
-.ansi34 { color: #0000aa; }
-</style>
-</head>
-<body class="body_foreground body_background" style="font-size: normal;" >
-<pre class="ansi2html-content">
 ✨🦋 [![PyPI version](https://img.shields.io/pypi/v/illufly.svg)](https://pypi.org/project/illufly/)
 
 ## 一切为了简化和清晰
@@ -49,8 +32,8 @@ response = dashscope.Generation.call(
     result_format='message'
     )
 print(response)
-```
 
+```
     {"status_code": 200, "request_id": "f3aea9ce-68a3-9632-87b4-56992dc0fbaa", "code": "", "message": "", "output": {"text": null, "finish_reason": null, "choices": [{"finish_reason": "stop", "message": {"role": "assistant", "content": "我是来自阿里云的大规模语言模型，我叫通义千问。"}}]}, "usage": {"input_tokens": 22, "output_tokens": 16, "total_tokens": 38}}
 
 
@@ -66,18 +49,14 @@ qwen([
     {'role': 'system', 'content': 'You are a helpful assistant.'},
     {'role': 'user', 'content': '你是谁？'}
 ], verbose=True)
+
 ```
-
-<span class="ansi32">我是</span><span class="ansi32">来自</span><span class="ansi32">阿里</span><span class="ansi32">云</span><span class="ansi32">的大规模语言模型</span><span class="ansi32">，我叫通</span><span class="ansi32">义千问。</span><span class="ansi32"></span>
+    我是来自阿里云的大规模语言模型，我叫通义千问。
     
-1s [USAGE] <span class="ansi34">{"input_tokens": 22, "output_tokens": 16, "total_tokens": 38}</span>
-
-
-
+      1s [USAGE] {"input_tokens": 22, "output_tokens": 16, "total_tokens": 38}
 
 
     '我是来自阿里云的大规模语言模型，我叫通义千问。'
-
 
 
 ### 多轮对话
@@ -118,8 +97,8 @@ while "我已了解您的购买意向" not in assistant_output:
     messages.append({"role": "assistant", "content": assistant_output})
     print(f"模型输出：{assistant_output}")
     print("\n")
-```
 
+```
     模型输出：欢迎光临百炼手机商店，您需要购买什么尺寸的手机呢？
     
 
@@ -148,11 +127,10 @@ while "我已了解您的购买意向" not in assistant_output:
     
 
 
-
 ```python
 print(messages)
-```
 
+```
     [{'role': 'system', 'content': '你是一名百炼手机商店的店员，你负责给用户推荐手机。手机有两个参数：屏幕尺寸（包括6.1英寸、6.5英寸、6.7英寸）、分辨率（包括2K、4K）。\n        你一次只能向用户提问一个参数。如果用户提供的信息不全，你需要反问他，让他提供没有提供的参数。如果参数收集完成，你要说：我已了解您的购买意向，请稍等。'}, {'role': 'user', 'content': '有什么推荐？'}, {'role': 'assistant', 'content': '当然可以！为了给您提供更准确的推荐，请问您更倾向于哪种屏幕尺寸呢？是6.1英寸、6.5英寸还是6.7英寸的呢？'}, {'role': 'user', 'content': '6.1吧'}, {'role': 'assistant', 'content': '好的，了解。接下来，请问您对屏幕分辨率有偏好吗？您希望是2K还是4K的呢？'}, {'role': 'user', 'content': '2k'}, {'role': 'assistant', 'content': '我已了解您的购买意向，请稍等。根据您的选择，我会为您挑选一款6.1英寸且分辨率为2K的手机。'}]
 
 
@@ -175,8 +153,8 @@ print(f"模型输出：{assistant_output}\n")
 while "我已了解您的购买意向" not in assistant_output:
     user_input = input("请输入：")
     assistant_output = qwen(user_input)
-```
 
+```
     模型输出：欢迎光临百炼手机商店，您需要购买什么尺寸的手机呢？
     
 
@@ -184,32 +162,28 @@ while "我已了解您的购买意向" not in assistant_output:
     请输入： 6寸？
 
 
-<span class="ansi32">我们</span><span class="ansi32">当前</span><span class="ansi32">没有</span><span class="ansi32">6</span><span class="ansi32">英寸的手机屏幕</span><span class="ansi32">尺寸，不过我们</span><span class="ansi32">有6.1</span><span class="ansi32">英寸、6.</span><span class="ansi32">5英寸以及6</span><span class="ansi32">.7英寸的</span><span class="ansi32">手机。您更</span><span class="ansi32">倾向于哪种尺寸呢</span><span class="ansi32">？</span><span class="ansi32"></span>
+    我们当前没有6英寸的手机屏幕尺寸，不过我们有6.1英寸、6.5英寸以及6.7英寸的手机。您更倾向于哪种尺寸呢？
     
 
 
     请输入： 6.5
 
 
-<span class="ansi32">好的</span><span class="ansi32">，</span><span class="ansi32">您</span><span class="ansi32">喜欢</span><span class="ansi32">的是6.5</span><span class="ansi32">英寸的手机。</span><span class="ansi32">接下来，请问您</span><span class="ansi32">对手机的分辨率</span><span class="ansi32">有要求吗？</span><span class="ansi32">比如2K或</span><span class="ansi32">4K？</span><span class="ansi32"></span>
+    好的，您喜欢的是6.5英寸的手机。接下来，请问您对手机的分辨率有要求吗？比如2K或4K？
     
 
 
     请输入： 4K吧
 
 
-<span class="ansi32">好的，</span><span class="ansi32">您</span><span class="ansi32">选择</span><span class="ansi32">的是6.5</span><span class="ansi32">英寸和4K</span><span class="ansi32">分辨率的手机。</span><span class="ansi32">我已了解您的</span><span class="ansi32">购买意向，请稍</span><span class="ansi32">等。</span><span class="ansi32"></span>
+    好的，您选择的是6.5英寸和4K分辨率的手机。我已了解您的购买意向，请稍等。
     
-
 
 
 ```python
 qwen.memory
+
 ```
-
-
-
-
     [{'role': 'system',
       'content': '你是一名百炼手机商店的店员，你负责给用户推荐手机。\n        手机有两个参数：屏幕尺寸（包括6.1英寸、6.5英寸、6.7英寸）、分辨率（包括2K、4K）。\n        你一次只能向用户提问一个参数。如果用户提供的信息不全，你需要反问他，让他提供没有提供的参数。\n        如果参数收集完成，你要说：我已了解您的购买意向，请稍等。'},
      {'role': 'user', 'content': '6寸？'},
@@ -222,10 +196,9 @@ qwen.memory
      {'role': 'assistant', 'content': '好的，您选择的是6.5英寸和4K分辨率的手机。我已了解您的购买意向，请稍等。'}]
 
 
-
 ### 流式输出
 
-相比于官方SDK，`illufly` 天然支持流式输出，但用起来非常简洁。&lt;br&gt;
+相比于官方SDK，`illufly` 天然支持流式输出，但用起来非常简洁。<br>
 实际上在 `ChatQwen` 内部修改了 `result_format='message'`、`stream=True`和`incremental_output=True` 等参数的默认值。
 
 **官方例子**
@@ -264,8 +237,8 @@ def call_with_stream():
     print(f"Full content:{full_content}")
 
 call_with_stream()
-```
 
+```
     {"status_code": 200, "request_id": "8b2df512-aee6-9cc8-adc6-6c75f7f10815", "code": "", "message": "", "output": {"text": null, "finish_reason": null, "choices": [{"finish_reason": "null", "message": {"role": "assistant", "content": "我是"}}]}, "usage": {"input_tokens": 21, "output_tokens": 1, "total_tokens": 22}}
     {"status_code": 200, "request_id": "8b2df512-aee6-9cc8-adc6-6c75f7f10815", "code": "", "message": "", "output": {"text": null, "finish_reason": null, "choices": [{"finish_reason": "null", "message": {"role": "assistant", "content": "来自"}}]}, "usage": {"input_tokens": 21, "output_tokens": 2, "total_tokens": 23}}
     {"status_code": 200, "request_id": "8b2df512-aee6-9cc8-adc6-6c75f7f10815", "code": "", "message": "", "output": {"text": null, "finish_reason": null, "choices": [{"finish_reason": "null", "message": {"role": "assistant", "content": "阿里"}}]}, "usage": {"input_tokens": 21, "output_tokens": 3, "total_tokens": 24}}
@@ -288,18 +261,14 @@ qwen([
     {'role': 'system', 'content': 'You are a helpful assistant'},
     {'role': 'user', 'content': '你是谁？'}
 ], verbose=True, new_chat=True)
+
 ```
-
-<span class="ansi32">我是</span><span class="ansi32">来自</span><span class="ansi32">阿里</span><span class="ansi32">云</span><span class="ansi32">的大规模语言模型</span><span class="ansi32">，我叫通</span><span class="ansi32">义千问。</span><span class="ansi32"></span>
+    我是来自阿里云的大规模语言模型，我叫通义千问。
     
-1s [USAGE] <span class="ansi34">{"input_tokens": 21, "output_tokens": 16, "total_tokens": 37}</span>
-
-
-
+      1s [USAGE] {"input_tokens": 21, "output_tokens": 16, "total_tokens": 37}
 
 
     '我是来自阿里云的大规模语言模型，我叫通义千问。'
-
 
 
 ### 工具回调
@@ -410,8 +379,8 @@ def call_with_messages():
     print(f"最终答案：{second_response.output.choices[0].message['content']}")
 
 call_with_messages()
-```
 
+```
     
     
 
@@ -458,22 +427,18 @@ qwen = ChatQwen(
 )
 
 qwen([{'role': 'user', 'content': input('请输入：')}], new_chat=True)
-```
 
+```
     请输入： 天气如何
 
 
-<span class="ansi32">Beijing今天是晴天。 </span>
+    Beijing今天是晴天。 
     
-<span class="ansi32">北</span><span class="ansi32">京</span><span class="ansi32">今天是晴天</span><span class="ansi32">。</span><span class="ansi32"></span>
+    北京今天是晴天。
     
-
-
-
 
 
     '北京今天是晴天。'
-
 
 
 **工具回调之后的连续多轮对话：**
@@ -481,43 +446,25 @@ qwen([{'role': 'user', 'content': input('请输入：')}], new_chat=True)
 
 ```python
 qwen("现在几点了？")
+
 ```
-
-<span class="ansi32">当前时间：2024-09-28 15:27:51。</span>
+    当前时间：2024-09-28 15:27:51。
     
-<span class="ansi32">现</span><span class="ansi32">在的时间是2</span><span class="ansi32">024年</span><span class="ansi32">9月28</span><span class="ansi32">日15点</span><span class="ansi32">27分5</span><span class="ansi32">1秒。</span><span class="ansi32"></span>
+    现在的时间是2024年9月28日15点27分51秒。
     
-
-
-
 
 
     '现在的时间是2024年9月28日15点27分51秒。'
 
 
-
-
 ```python
 qwen("我之前问过哪里的天气?")
+
 ```
-
-<span class="ansi32">您之前</span><span class="ansi32">询问</span><span class="ansi32">了</span><span class="ansi32">北京的天气。</span><span class="ansi32"></span><span class="ansi32"></span>
+    您之前询问了北京的天气。
     
-
-
-
 
 
     '您之前询问了北京的天气。'
 
 
-
-
-```python
-
-```
-
-</pre>
-</body>
-
-</html>
